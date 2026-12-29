@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>PARTYBOX — A társaság játéka</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PARTYBOX főoldal"><span class="brand-mark">P</span> PARTY<span>BOX</span></a>
+    <div class="top-actions"><span class="online-dot"></span><span class="muted small">PARTY MODE</span><button class="icon-btn" id="soundToggle" aria-label="Hang be- vagy kikapcsolása">🔊</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="eyebrow"><span>✦</span> A JÓ TÁRSASÁGHOZ</div>
+        <h1>Unalmas este?<br><span>Játsszatok egyet.</span></h1>
+        <p class="hero-copy">Gyors kihívások, nagy lebukások és felejthetetlen pillanatok. Hozd össze a társaságot, a többit bízd ránk!</p>
+        <div class="hero-actions"><button class="btn btn-primary btn-large" id="createRoomBtn">＋ Szoba létrehozása</button><button class="btn btn-ghost btn-large" id="joinToggleBtn">Csatlakozás kóddal</button></div>
+        <div class="join-inline hidden" id="joinInline"><input id="joinCodeInput" maxlength="6" placeholder="6 jegyű szobakód" aria-label="Szobakód"><button class="btn btn-primary" id="joinCodeBtn">Belépés</button></div>
+        <div class="hero-foot"><span>✓ Ingyenes játék</span><span>✓ Telefonra optimalizálva</span><span>✓ Nincs letöltés</span></div>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow">VÁLASSZATOK HANGULATOT</div><h2>Játékok a társaságnak</h2></div><span class="muted small">6 JÁTÉKMÓD</span></div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="notice"><span>💡</span><div><strong>Pro tipp</strong><p>A PARTYBOX akkor a legjobb, ha egy telefon a közös kijelző, a játékosok pedig körbeadják — vagy mindenki a saját készülékén játszik.</p></div></div>
+    </section>
+
+    <section id="lobbyView" class="view hidden">
+      <button class="back-link" id="backHomeBtn">← Vissza a főoldalra</button>
+      <div class="section-heading"><div><div class="eyebrow">A JÁTÉK ELŐTT</div><h1 class="page-title">Váróterem<span>.</span></h1><p class="muted">Hívjátok meg a többieket, aztán indulhat a buli.</p></div><div class="room-pill">SZOBA <b id="roomCodeLabel">------</b></div></div>
+      <div class="lobby-layout">
+        <div class="panel players-panel"><div class="panel-head"><h3>Játékosok <span class="count" id="playerCount">0</span></h3><span class="muted tiny">LEGALÁBB 2 FŐ</span></div>
+          <form id="addPlayerForm" class="add-player"><input id="playerNameInput" maxlength="18" placeholder="Játékos neve…" autocomplete="off" required><button class="btn btn-primary" type="submit">Hozzáadás</button></form>
+          <div id="playerList" class="player-list"></div>
+          <div class="player-hint">Ebben a demóban a játékosokat a házigazda adja hozzá.</div>
+        </div>
+        <aside class="panel invite-panel"><div class="panel-head"><h3>Meghívás</h3><span class="tiny muted">CSATLAKOZÁS</span></div><div id="qrCode" class="qr-box"><span>QR</span></div><p class="muted small center">Olvassátok be a kódot, vagy osszátok meg a szobakódot.</p><div class="code-copy"><strong id="roomCodeLarge">------</strong><button class="icon-btn" id="copyCodeBtn" aria-label="Kód másolása">▢</button></div><button class="btn btn-ghost full" id="copyLinkBtn">Meghívó link másolása</button><p class="tiny muted center">A több eszköz közötti élő szinkronizálás szerverkapcsolatot igényel.</p></aside>
+      </div>
+      <div class="panel choose-panel"><div class="panel-head"><div><div class="eyebrow">MIT JÁTSSZATOK?</div><h2>Válassz játékmódot</h2></div></div><div class="games-grid compact" id="lobbyGamesGrid"></div><button class="btn btn-primary btn-large full" id="startGameBtn" disabled>Játék indítása →</button><p class="tiny muted center" id="startHint">Adj hozzá legalább 2 játékost és válassz egy játékot.</p></div>
+    </section>
+
+    <section id="gameView" class="view hidden">
+      <div class="game-top"><button class="back-link" id="exitGameBtn">← Váróterem</button><div class="room-pill">PARTYBOX <b id="gameModeLabel">JÁTÉK</b></div><div class="round-label" id="roundLabel">1. KÖR</div></div>
+      <div class="game-stage">
+        <div class="game-icon" id="gameIcon">⚡</div><div class="eyebrow" id="gameCategory">GYORS KIHÍVÁS</div>
+        <div class="turn-label" id="turnLabel">KÖVETKEZIK</div><h1 id="gamePrompt">Készen álltok?</h1>
+        <p class="game-subtitle" id="gameSubtitle">Nyomjatok a gombra a kezdéshez.</p>
+        <div id="gameExtra" class="game-extra"></div>
+        <div class="game-controls"><button class="btn btn-primary btn-large" id="nextPromptBtn">Következő feladat →</button><button class="btn btn-ghost" id="revealBtn">Mutasd az eredményt</button></div>
+      </div>
+      <div class="game-footer"><span id="gameProgress">A JÁTÉK MENJEN TOVÁBB</span><button class="text-btn" id="skipBtn">Kihagyás</button></div>
+    </section>
+  </main>
+  <footer class="footer">PARTYBOX <span>•</span> Készüljetek a nevetésre.</footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
