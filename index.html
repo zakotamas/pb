@@ -13,7 +13,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="PARTYBOX főoldal"><span class="brand-mark">P</span> PARTY<span>BOX</span></a>
-    <div class="top-actions"><span class="online-dot"></span><span class="muted small">PARTY MODE</span><button class="icon-btn" id="soundToggle" aria-label="Hang be- vagy kikapcsolása">🔊</button></div>
+    <div class="top-actions"><span class="online-dot"></span><span class="muted small">PARTY MODE</span></div>
   </header>
 
   <main class="shell">
@@ -52,7 +52,8 @@
         <div class="turn-label" id="turnLabel">KÖVETKEZIK</div><h1 id="gamePrompt">Készen álltok?</h1>
         <p class="game-subtitle" id="gameSubtitle">Nyomjatok a gombra a kezdéshez.</p>
         <div id="gameExtra" class="game-extra"></div>
-        <div class="game-controls"><button class="btn btn-primary btn-large" id="nextPromptBtn">Következő feladat →</button><button class="btn btn-ghost" id="revealBtn">Mutasd az eredményt</button></div>
+        <div id="resultPanel" class="result-panel hidden" aria-live="polite"></div>
+        <div class="game-controls"><button class="btn btn-primary btn-large" id="nextPromptBtn">Következő feladat →</button><button class="btn btn-ghost" id="revealBtn">Eredmény megtekintése</button></div>
       </div>
       <div class="game-footer"><span id="gameProgress">A JÁTÉK MENJEN TOVÁBB</span><button class="text-btn" id="skipBtn">Kihagyás</button></div>
     </section>
